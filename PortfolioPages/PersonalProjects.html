@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html class="scrolling">
+    <head>
+        <title>Personal Projects and Coursework</title>
+        <link href="../CSS/style.css" rel="stylesheet">
+    </head>
+
+    <body>
+        <header>
+            <div>
+                <nav class="top-nav-menu">
+                    <ul class="Sidebar">
+                        <li id="close">
+                            <a href="#" id="sidebarclose">
+                                <svg xmlns="http://www.w3.org/2000/svg" height="60px" 
+                                viewBox="0 -960 960 960" width="60px" fill="#E98335">
+                                <path d="m256-200-56-56 224-224-224-224 56-56 224 224 
+                                224-224 56 56-224 224 224 224-56 56-224-224-224 224Z"/></svg>
+                            </a>
+                        </li>
+                        <li><a href="../index.html">Home</a></li>
+                        <li><a href="../Portfolio.html">Portfolio</a></li>
+                        <li><a href="../Resume.html">Resume</a></li>
+                        <li><a href="../About.html">About</a></li>
+                        <li><a href="../Contact.html">Contact</a></li>
+                    </ul>
+                    <ul>
+                        <li id="logo"><a href="../index.html"><img src="../Content/logo.svg"></a></li>
+                        <li class="hideonmobile"><a class="hideonmobile" href="../Portfolio.html">Portfolio</a></li>
+                        <li class="hideonmobile"><a href="../Resume.html">Resume</a></li>
+                        <li class="hideonmobile"><a href="../About.html">About</a></li>
+                        <li class="hideonmobile"><a href="../Contact.html">Contact</a></li>
+                        <li class="hideondesktop">
+                            <a href="#" id="sidebarmenu" class="hideondesktop">
+                                <svg xmlns="http://www.w3.org/2000/svg" 
+                                height="55px" viewBox="0 -960 960 960" width="55px" fill="#E98335">
+                                <path d="M120-240v-80h720v80H120Zm0-200v-80h720v
+                                80H120Zm0-200v-80h720v80H120Z"/></svg>
+                            </a>
+                        </li>
+                    </ul>
+                </nav>
+            </div>
+        </header>
+        <main>
+            <h1 class="porttext">Personal Projects & Coursework</h1>
+            <img class="banner" src="../Content/Portfolio/Banner/WLED-Standalone-Snapshot.jpg" alt="A young person roars with a wide open mouth, surrounded by other young women.">
+                <div class="porttext">
+                    <a class="portlink" href="#WLED" class="porttext">Pixel Tape Sign Project</a>
+                    <a class="portlink" href="#Lightingone" class="porttext">Lighting Design I</a>
+                </div>
+                <div class="pstaticinf" id="WLED">
+                    <h2>
+                        Pixel Tape Sign Project
+                    </h2>
+                    <div class="flexcont">
+                        <iframe width="654" height="368" src="https://www.youtube.com/embed/H5_TDQwyAxs" title="WLED sACN Sign Demo" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+                    </div>
+                        <p>
+                            I wanted to learn more about pixel tape and the control systems for it. 
+                            I happened to have an old set piece from a show which originally had 
+                            non-individually addressable led tape installed (From Urinetown at Abington 
+                            Friends School). I decided this piece would be the perfect canvas and chose 
+                            WLED to control it, an open-sourced webserver that can run on an ESP32.
+                        </p>
+                        <div class="flexcont">
+                            <figure class="imgwithcap">
+                                <img  src="../Content/Portfolio/PersonalProjects/OpenSign_1.jpg" id="UGCopen">
+                                <figcaption class="credit">Early stages of the build</figcaption>
+                            </figure>
+                            <figure class="imgwithcap">
+                                <img src="../Content/Portfolio/PersonalProjects/UGC-Signal-Flow.png" class="tinyimages">
+                                <figcaption class="credit">Signal flow diagram for early version</figcaption>
+                            </figure>
+                        </div>
+                        <p>
+                            Initially, I just had a power supply, an ESP32, the tape, and a 
+                            couple fuses for safety; however, I ran into a strange issue 
+                            where the pixels would only be the correct color when something 
+                            metal in the circuit was touched—Anything from the USB port on 
+                            the ESP32 to the housing of the (properly grounded) power supply. 
+                            I checked every connection many times and couldn’t seem to resolve 
+                            the issue. 
+                        </p>
+                        <div class="flexcont">
+                            <iframe width="283" height="503" src="https://www.youtube.com/embed/1WPrShEDRh0" title="WLED Sign Issue" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+                        </div>
+                        <p>
+                            Eventually, I decided that it would be worth it to buy the components 
+                            to follow the recommended wiring guide rather than continuing to troubleshoot 
+                            the issue with the materials I had. Thankfully, the wiring guide 
+                            was very helpful, and the sign now performs exactly as expected. It’s also 
+                            quite simple to control with the WLED mobile app.
+                        </p>
+                        
+                        <div class="flexcont">
+                            <figure class="imgwithcap">
+                                <img src="../Content/Portfolio/PersonalProjects/WLED-Wiring-Guide.png">
+                                <figcaption class="credit">Recommended wiring guide, credit to @DedeHai (Damian Schneider)</figcaption>
+                            </figure>
+                            <iframe width="894" height="503" src="https://www.youtube.com/embed/mZAZfAwwwto" title="UGC Sign WLED Standalone" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+                        </div>
+                        <p>
+                            I more recently discovered that WLED supports E1.31 (sACN) and 
+                            Art-Net for control in addition the standalone app.  WLED can work in a few 
+                            modes with sACN, the full list of which is available on 
+                             <a href="https://kno.wled.ge/interfaces/e1.31-dmx/?h=e1.31" class="linkinmiddle">the 
+                            website.</a> I chose the Multiple LED option, where the individual 
+                            pixels can be patched as generic RGB lights. I used the two 
+                            universes from my nomad key in unicast to the sign, and was able 
+                            to connect with fairly low latency. I then made a pretty basic map 
+                            of the pixels in the sign, and got it running with effect and media 
+                            layers:
+                        </p>
+                        <div class="flexcont">
+                            <iframe width="894" height="503" src="https://www.youtube.com/embed/H5_TDQwyAxs" title="WLED sACN Sign Demo" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+                        </div>
+                        <p>
+                            I've had a bit
+                            of experience with pixel controllers at UB, and while professional options are great,
+                            they can be cost-prohibitive for smaller venues, educational theater, etc.
+                            I think WLED might be a viable option for entry-level pixel control on a budget.
+                            As I don't have experience with this software in show conditions, I would hesistate
+                            to recommend it immediately, but I hope to explore the use of this software
+                            for integrated theatrical lighting more in the future.
+                        </p>
+                </div>
+                <div class="pstaticinf" id="Lightingone">
+                    <h2>Lighting Design I</h2>
+                    <div class="pdf-wrapper">
+                        <iframe class="portpdf" src="../Content/Portfolio/PersonalProjects/LD1-Portfolio.pdf"></iframe>
+                    </div>  
+                     <p>Selected projects from Lighting Design I at UB, taught by Lynne Koscielniak.</p>
+                </div>
+                
+        
+        </main>
+        <footer>
+            <nav>
+                <ul class="footnav">
+                    <li><a class="blue" href="index.html">Home</a></li>
+                    <li><a class="blue" href="Portfolio.html">Portfolio</a></li>
+                    <li><a class="blue" href="Resume.html">Resume</a></li>
+                    <li><a class="blue" href="About.html">About</a></li>
+                </ul>
+            </nav>
+
+            <section>
+                <h2 class="orange foot-h2">Contact</h2>
+                    <p>
+                        <a class=blue href="mailto:jacobwaldorfallon@gmail.com">jacobwaldorfallon@gmail.com</a>
+                    </p>
+
+            </section>
+
+            <section>
+                <p>HTML and CSS written by Koby Fallon. <em>©2026 Koby Fallon. All rights reserved.</em></p>
+            </section>
+        </footer>      
+    </body>
+    <script>
+            var showsidebar = document.getElementById("sidebarmenu")
+            showsidebar.onclick = function showsidebar(){
+                const Sidebar = document.querySelector('.Sidebar')
+                Sidebar.style.display = 'flex'
+            }
+            var hidesidebar = document.getElementById("sidebarclose")
+            hidesidebar.onclick = function hidesidebar(){
+                const Sidebar = document.querySelector ('.Sidebar')
+                Sidebar.style.display = 'none'
+            }
+        </script>
+</html>

@@ -121,8 +121,6 @@
                         <a class=blue href="mailto:jacobwaldorfallon@gmail.com">jacobwaldorfallon@gmail.com</a>
                     </p>
 
-                    <p>phone: (267) 624-7139</p>
-
             </section>
 
             <section>
@@ -141,5 +139,17 @@
                 document.querySelector('#process-photos').style.display = 'flex'}
         document.getElementById("closeprocessphoto").onclick = function() {
                 document.querySelector('#process-photos').style.display = 'none'}
+    </script>
+    <script>
+            var showsidebar = document.getElementById("sidebarmenu")
+            showsidebar.onclick = function showsidebar(){
+                const Sidebar = document.querySelector('.Sidebar')
+                Sidebar.style.display = 'flex'
+            }
+            var hidesidebar = document.getElementById("sidebarclose")
+            hidesidebar.onclick = function hidesidebar(){
+                const Sidebar = document.querySelector ('.Sidebar')
+                Sidebar.style.display = 'none'
+            }
     </script>
 </html>
