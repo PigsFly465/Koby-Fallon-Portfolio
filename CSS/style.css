@@ -361,7 +361,7 @@ p.portphotos{
     margin: 50px;
 }
 
-#personalbutton:hover{
+#personal:hover{
     box-shadow: inset 0 0 0 1000px #00000080, #93c1df2d  0 0 20px 5px;
     transition: box-shadow 0.3s ease;
 }
