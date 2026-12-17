@@ -3,6 +3,7 @@
     <head>
         <title>Iphigenia: Dead/Alive</title>
         <link href="../CSS/style.css" rel="stylesheet">
+        <meta name="viewport" content="width=device-width, initial-scale=1">
     </head>
 
     <body>
@@ -138,10 +139,10 @@
         <footer>
             <nav>
                 <ul class="footnav">
-                    <li><a class="blue" href="index.html">Home</a></li>
-                    <li><a class="blue" href="Portfolio.html">Portfolio</a></li>
-                    <li><a class="blue" href="Resume.html">Resume</a></li>
-                    <li><a class="blue" href="About.html">About</a></li>
+                    <li><a class="blue" href="../index.html">Home</a></li>
+                    <li><a class="blue" href="../Portfolio.html">Portfolio</a></li>
+                    <li><a class="blue" href="../Resume.html">Resume</a></li>
+                    <li><a class="blue" href="../About.html">About</a></li>
                 </ul>
             </nav>
 
@@ -162,13 +163,15 @@
     <script>
         document.getElementById("skills").onclick = function() {
                 document.querySelector('#skillsinfo').style.display = 'flex'}
-        document.getElementById("closeinfo").onclick = function() {
-                document.querySelector('#skillsinfo').style.display = 'none'}
+        document.getElementById("closeinfo").onclick = function(e) {
+            e.preventDefault();    
+            document.querySelector('#skillsinfo').style.display = 'none';}
         
         document.getElementById("process-photos-b").onclick = function() {
                 document.querySelector('#process-photos').style.display = 'flex'}
-        document.getElementById("closeprocessphoto").onclick = function() {
-                document.querySelector('#process-photos').style.display = 'none'}
+        document.getElementById("closeprocessphoto").onclick = function(e) {
+                e.preventDefault();
+                document.querySelector('#process-photos').style.display = 'none';}
     </script>
     <script>
             var showsidebar = document.getElementById("sidebarmenu")

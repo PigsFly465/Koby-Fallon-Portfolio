@@ -3,6 +3,9 @@
     box-sizing: border-box;
 }
 
+html{
+    background-color: #0D2B31;
+}
 body{
     background-color: #040E10;
     font-family: 'Roboto', Arial, sans-serif;
@@ -12,7 +15,8 @@ body{
     line-height: 1.6;
     margin:0;
     padding:0;
-    
+    min-height: 100vh; 
+    min-height: 100dvh;
 }
 
 img{
@@ -22,7 +26,7 @@ img{
 /* Body Text */
 h1{
     color: #E98335;
-    font-size: 5rem;
+    font-size: clamp(3rem, 12vw, 5rem);
     line-height: 1;
     margin-bottom: 30px;
     padding-inline: 30px;
@@ -30,7 +34,7 @@ h1{
 
 h2{
     color: #61BD8F;
-    font-size: 2.5rem;
+    font-size: (2rem, 12vw, 2.5rem);
     line-height: 1;
     padding-inline-start: 40px;
 }
@@ -70,12 +74,12 @@ header{
     background-image: linear-gradient(to right,#0D2B31, #15444d);
 
 }
+
 /* check out footer later? */
 footer{
     text-align: center;
     line-height: 1;
     padding: 50px;
-    padding-inline-start: 0;
     background-color: #0D2B31;
     section{
         margin-block: 0px;
@@ -174,7 +178,7 @@ a.blue{
 .top-nav-menu a{
     color:#E98335;
     /* #ffb175 */
-    padding: 10px 40px 10px 0px;
+    padding: 10px 20px 10px 0px;
     font-weight: bold;
     text-decoration: none;
     font-size: 2.5rem;
@@ -295,10 +299,10 @@ ul.no-style{
 
 
 .contact-page p{
-    font-size: 3rem;
-    padding-inline: 20px;
-    min-width: none;
-    
+    font-size: clamp(1.5rem, 8vw, 3rem);
+    padding-inline: clamp(10px, 8vw, 20px);
+    min-width: 0;
+    max-width: 100%;
 }
 
 /* portfolio grids */
@@ -317,8 +321,10 @@ ul.no-style{
 
 
 .item{
-    height: 300px;
-    width: 300px;
+    aspect-ratio: 1/1;
+    object-fit: cover;
+    height: 20rem;
+    max-width: 20rem;
     text-align: center;
     border-radius: 8px;
     position: relative;
@@ -326,6 +332,7 @@ ul.no-style{
     align-items: center;
     justify-content: center;
     text-decoration: none;
+    min-width: 0;
 
 }
 
@@ -334,7 +341,7 @@ ul.no-style{
     align-items: center;
     justify-items: center;
     grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
-    margin: 0px 50px 20px;
+    margin: 0px 50px 5px;
     background-color: #11353c;
     padding: 50px;
     gap: 50px
@@ -343,6 +350,7 @@ ul.no-style{
 p.portphotos{
     padding: 0;
     padding-inline: 50px;
+    margin: 0 0 30px 0;
 }
 
 .item::after{
@@ -468,14 +476,20 @@ p.portphotos{
 .imgwithcap{
     display: flex;
     flex-direction: column;
-    margin: 0;
+    margin: 0 auto;
     position: relative;
     object-fit: cover;
+    width: fit-content;
+    max-width: 40%;
+    aspect-ratio: 1/1;
+    background-color: #15444d;
 }
 
 .imgwithcap img{
-    width: 50rem;
-    height: auto;
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
 }
 
 .resumedownload{
@@ -517,7 +531,9 @@ a.resumedownload:hover{
     align-items: center;
     justify-content: center;
     line-height: 4rem;
+    flex-wrap: wrap;
 }
+
 
 .portlink:hover{
     color: #e9833598;
@@ -535,8 +551,9 @@ div.porttext{
 }
 
 h1.porttext{
+    font-size: clamp(3rem, 8vw, 5rem);
     padding: 50px 50px;
-    line-height: 5rem;
+    line-height: clamp(3rem, 8vw, 5rem);
 
 }
 
@@ -587,7 +604,7 @@ h2.porange{
 }
 
 .infbutton{
-    font-size: 2rem;
+    font-size: clamp(1rem, 4vw, 2rem);
     padding: 10px 30px;
     margin: 0;
     background-color: #11353c;
@@ -625,7 +642,7 @@ h2.porange{
 .infpopup ul{
     padding: 0 30px 50px;
     margin: 0;
-    font-size: 2rem;
+    font-size: clamp(1rem, 4vw, 2rem)
 }
 
 a.newtabgrid{
@@ -656,8 +673,10 @@ div.pstaticinf{
     color: #ffb175;
     margin-block-end: 50px;
 }
+
 div.pstaticinf h2{
     color: #ffb175;
+    padding-inline-start: 0;
 }
 
 .staticinf ul{
@@ -692,6 +711,13 @@ h3.statichead{
     gap: 30px;
     justify-content: space-between;
 }
+.flexconted{
+    display: flex;
+    flex-wrap: wrap;
+    gap: 30px;
+    justify-content: space-between;
+    align-items: left;
+} 
 
 .headshotwrap{
     flex:1;
@@ -720,30 +746,41 @@ ul.pstaticinf{
     color: #ffb175;
 }
 
+.samepadding{
+    padding-inline: 40px;
+}
 /* IDs */
 #logo{
     padding-inline: 15px;
 }
 
-#close li{
+li#close {
     padding: 0;
-
+    padding-inline-start: 17.5px;
 }
 
 #skillsinfo{
     background-color: #1653617e;
 }
 
-#UGCopen{
+#UGCSign{
+    max-height: 50vh;
     width: auto;
-    height: 360px;
+    object-fit: cover;
+    aspect-ratio: 8/10;
 }
-
 
 #nexttoheadshot{
     width: 50vw;
 }
 
+#fixthisone{
+    align-items: center;
+}
+
+#portgridAFS{
+    margin-block-end: 40px;
+}
 
 /* Conditional Rules */
 @media (width > 800px){
@@ -773,15 +810,21 @@ ul.pstaticinf{
     
 @media(width < 1000px){
     .portgrid{
-        margin: 50px;
+        margin: 0 30px;
     }
 
-   
-    .resumepdf{
-        height: 50vh;
+    .portgridint{
+        margin: 0 30px ;
     }
+
+    p.portphotos{
+        padding: 0;
+        padding-inline-start: 30px;
+    }
+
+  
     .portpdf{
-        width: 80%;
+        width: 95%;
     }
 
     .flexcont{
@@ -797,11 +840,29 @@ ul.pstaticinf{
         width: 80vw;
     }
    
+    .flexconted{
+    align-items: center;
+    justify-content: center;
+    } 
+
+    .samepadding{
+        text-align: center;
+    }
+
+    .imgwithcap{
+        max-width: 80vw;
+        margin: 0, auto;
+    }
 }
 
 @media(width < 800px){
     .infpopup{
         margin: 50px 30px;
+    }
+    
+    .resumepdf{
+        height: 40vh;
+        width: 80%;
     }
  
 }

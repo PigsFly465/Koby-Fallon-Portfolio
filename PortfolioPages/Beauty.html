@@ -3,6 +3,7 @@
     <head>
         <title>Beauty and the Beast Jr.</title>
         <link href="../CSS/style.css" rel="stylesheet">
+        <meta name="viewport" content="width=device-width, initial-scale=1">
     </head>
 
     <body>
@@ -69,10 +70,10 @@
                     </a>
                     <ul>
                         <li>First full theatrical production.</li>
-                        <li>Worked off of AFS Muller Auditorium rep plot with specials.</li>
+                        <li>Worked off of rep plot and focused specials.</li>
                         <li>Programmed on ETC Ion XE.</li>
-                        <li>Trained middle school aged technicians as board and spot operators.</li>
-                        <li>Collaboratively Designed the set with AFS Technical Theater Design class (mostly contributed to brainstorming phase as was working concurrently on other projects).</li>
+                        <li>Trained middle school student technicians as board and spot operators.</li>
+                        <li>Collaboratively Designed the set with AFS Technical Theater Design class (primarily contributed to early stages of the design process as I was working concurrently on other projects).</li>
 
                     </ul>
                 </div>    
@@ -108,10 +109,10 @@
         <footer>
             <nav>
                 <ul class="footnav">
-                    <li><a class="blue" href="index.html">Home</a></li>
-                    <li><a class="blue" href="Portfolio.html">Portfolio</a></li>
-                    <li><a class="blue" href="Resume.html">Resume</a></li>
-                    <li><a class="blue" href="About.html">About</a></li>
+                    <li><a class="blue" href="../index.html">Home</a></li>
+                    <li><a class="blue" href="../Portfolio.html">Portfolio</a></li>
+                    <li><a class="blue" href="../Resume.html">Resume</a></li>
+                    <li><a class="blue" href="../About.html">About</a></li>
                 </ul>
             </nav>
 
@@ -132,13 +133,15 @@
     <script>
         document.getElementById("skills").onclick = function() {
                 document.querySelector('#skillsinfo').style.display = 'flex'}
-        document.getElementById("closeinfo").onclick = function() {
-                document.querySelector('#skillsinfo').style.display = 'none'}
+        document.getElementById("closeinfo").onclick = function(e) {
+                e.preventDefault();
+                document.querySelector('#skillsinfo').style.display = 'none';}
         
         document.getElementById("process-photos-b").onclick = function() {
                 document.querySelector('#process-photos').style.display = 'flex'}
-        document.getElementById("closeprocessphoto").onclick = function() {
-                document.querySelector('#process-photos').style.display = 'none'}
+        document.getElementById("closeprocessphoto").onclick = function(e) {
+                e.preventDefault();
+                document.querySelector('#process-photos').style.display = 'none';}
     </script>
     <script>
             var showsidebar = document.getElementById("sidebarmenu")
